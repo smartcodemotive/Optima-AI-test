@@ -360,15 +360,15 @@ def detect_gaps(
     analysis = analysis or get_product_analysis()
     results: list[ComplianceResult] = []
     gaps: list[Gap] = []
-    compliant_ids: list[str] = []
+    compliant_ids_set: set[str] = set()
     for req in requirements:
         res = compare_requirement(req, analysis)
         results.append(res)
         if res.compliant:
-            compliant_ids.append(res.requirement_id)
+            compliant_ids_set.add(res.requirement_id)
         elif res.gap:
             gaps.append(res.gap)
-    return results, gaps, compliant_ids
+    return results, gaps, sorted(compliant_ids_set)
 
 
 if __name__ == "__main__":

@@ -94,8 +94,18 @@ def format_report(report: AuditReport) -> str:
 
     lines.append("  COMPLIANT POINTS (CONFORMES)")
     lines.append("-" * 40)
-    for rid in report.compliant_ids:
-        lines.append(f"  [{rid}]")
+    # Deduplicate and sort; use comment from first matching result as short description
+    compliant_ids = sorted(set(report.compliant_ids))
+    id_to_comment: dict[str, str] = {}
+    for res in report.all_results:
+        if res.compliant and res.requirement_id not in id_to_comment:
+            id_to_comment[res.requirement_id] = res.comment or ""
+    for rid in compliant_ids:
+        short = id_to_comment.get(rid, "")
+        if short:
+            lines.append(f"  [{rid}] {short}")
+        else:
+            lines.append(f"  [{rid}]")
     lines.append("")
 
     return "\n".join(lines)

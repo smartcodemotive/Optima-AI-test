@@ -11,6 +11,8 @@ from typing import Any
 from data import PRODUCT_SHEET_TEXT
 
 
+import utils.transport
+import utils.session
 @dataclass
 class ProductFact:
     """Single fact extracted from the product sheet."""
